@@ -31,7 +31,7 @@ export default function LoginPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#fff', padding: '2rem', borderRadius: '12px', width: '360px', boxShadow: '0 4px 24px #0001' }}>
-        <h1 style={{ margin: '0 0 1.5rem', fontSize: '1.5rem', textAlign: 'center' }}>⏱ TimeTracker</h1>
+        <h1 style={{ margin: '0 0 1.5rem', fontSize: '1.5rem', textAlign: 'center' }}>⏱ TimeTracker - V2 Deploy OK</h1>
         <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
           {(['login', 'signup'] as const).map(m => (
             <button key={m} onClick={() => setMode(m)}
