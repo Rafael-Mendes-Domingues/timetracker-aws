@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -24,3 +25,7 @@ jobs:
         run: |
           kubectl apply -f k8s/
           kubectl rollout status deployment/timetracker -n timetracker
+
+      - name: Force Restart Pods
+        run: |
+          kubectl rollout restart deployment/timetracker -n timetracker
