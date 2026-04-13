@@ -1,0 +1,47 @@
+{
+  "family": "timetracker-task",
+  "networkMode": "awsvpc",
+  "executionRoleArn": "arn:aws:iam::339640512263:role/timetracker-ecs-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "timetracker",
+      "image": "339640512263.dkr.ecr.eu-west-3.amazonaws.com/timetracker:latest",
+      "cpu": 512,
+      "memory": 1024,
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "hostPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        { "name": "NODE_ENV", "value": "production" },
+        { "name": "NEXT_PUBLIC_SUPABASE_URL", "value": "https://xgmiikpfnwtamuzqxtqe.supabase.co" },
+        { "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY", "value": "sb_publishable_YcnQ5VP0AQIFX814xQVFmQ_Jc7Sog8m" }
+      ],
+      "secrets": [
+        { "name": "SUPABASE_SERVICE_ROLE_KEY", "valueFrom": "arn:aws:ssm:eu-west-3:339640512263:parameter/timetracker/SUPABASE_SERVICE_ROLE_KEY" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/timetracker",
+          "awslogs-region": "eu-west-3",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "healthCheck": {
+        "command": [ "CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1" ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      }
+    }
+  ],
+  "requiresCompatibilities": [ "FARGATE" ],
+  "cpu": "512",
+  "memory": "1024"
+}

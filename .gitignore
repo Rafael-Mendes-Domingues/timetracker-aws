@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env.local
+*.log
+logs_final.json
+logs_final.txt

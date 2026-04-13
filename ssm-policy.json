@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["ssm:GetParameters","kms:Decrypt"],"Resource":"arn:aws:ssm:eu-west-3:339640512263:parameter/timetracker/SUPABASE_SERVICE_ROLE_KEY"}]}
